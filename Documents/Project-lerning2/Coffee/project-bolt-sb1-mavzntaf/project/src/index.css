@@ -1,0 +1,148 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-body bg-white text-coffee-900 dark:bg-coffee-950 dark:text-cream-100 transition-colors duration-300;
+  }
+
+  ::selection {
+    @apply bg-gold-500/20 text-coffee-900 dark:text-cream-100;
+  }
+}
+
+@layer components {
+  /* Steam animation for opening and hero */
+  .steam-line {
+    @apply absolute w-1 rounded-full;
+    height: 30px;
+    background: linear-gradient(to top, rgba(255,255,255,0.6), transparent);
+    animation: steamRise 3s ease-out infinite;
+    filter: blur(2px);
+  }
+
+  .steam-particle {
+    @apply absolute w-2 h-2 rounded-full;
+    background: radial-gradient(circle, rgba(255,255,255,0.4), transparent);
+    animation: steamRise 4s ease-out infinite;
+    filter: blur(3px);
+  }
+
+  /* Coffee Swiper customization */
+  .coffee-swiper .swiper-button-next,
+  .coffee-swiper .swiper-button-prev {
+    @apply w-12 h-12 rounded-full bg-white/10 dark:bg-coffee-800/60 backdrop-blur-md border border-white/20 dark:border-coffee-600/30;
+    transition: all 0.3s ease;
+  }
+
+  .coffee-swiper .swiper-button-next:hover,
+  .coffee-swiper .swiper-button-prev:hover {
+    @apply bg-gold-600/80 border-gold-500;
+  }
+
+  .coffee-swiper .swiper-button-next::after,
+  .coffee-swiper .swiper-button-prev::after {
+    @apply text-sm font-bold;
+    color: #fde047;
+  }
+
+  .coffee-swiper .swiper-pagination-bullet {
+    @apply w-2 h-2 bg-cream-400/40;
+    transition: all 0.3s ease;
+  }
+
+  .coffee-swiper .swiper-pagination-bullet-active {
+    @apply w-8 bg-gold-500 rounded-full;
+  }
+
+  .coffee-swiper .swiper-slide {
+    @apply transition-all duration-500;
+    opacity: 0.4;
+    transform: scale(0.85);
+  }
+
+  .coffee-swiper .swiper-slide-active {
+    opacity: 1 !important;
+    transform: scale(1) !important;
+  }
+
+  .coffee-swiper .swiper-slide-prev,
+  .coffee-swiper .swiper-slide-next {
+    opacity: 0.6 !important;
+    transform: scale(0.9) !important;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+/* Steam keyframes */
+@keyframes steamRise {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scaleX(1) rotate(0deg);
+  }
+  10% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 0.3;
+    transform: translateY(-50px) scaleX(2) rotate(5deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-100px) scaleX(3) rotate(-5deg);
+  }
+}
+
+/* Smooth loading for images */
+img {
+  transition: opacity 0.3s ease;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #fdf8f0;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d4a017;
+  border-radius: 4px;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #3a1c0e;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #b86e24;
+}
+
+/* Gradient radial utility */
+.bg-gradient-radial {
+  background: radial-gradient(ellipse at center, var(--tw-gradient-from), var(--tw-gradient-to));
+}
+
+/* Prevent FOUC on dark mode */
+html.dark {
+  color-scheme: dark;
+}
